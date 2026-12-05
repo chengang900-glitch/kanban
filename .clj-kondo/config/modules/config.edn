@@ -516,6 +516,16 @@
                     :model/DashboardCard
                     :model/Database}}
 
+  change-log
+  {:team "Cloud"
+   :api  #{metabase.change-log.core
+           metabase.change-log.init}
+   :uses #{app-db
+           premium-features
+           task
+           util
+           util.config}}
+
   ;; TODO -- way too many API namespaces.
   channel
   {:team "Gadget"
@@ -665,7 +675,6 @@
            api-scope
            api.eid-translation
            collections
-           data-apps
            documents
            events
            lib.schema
@@ -776,6 +785,7 @@
            api
            app-db
            audit-app
+           change-log
            collections
            content-verification
            embedding
@@ -1151,7 +1161,9 @@
            metabase.geojson.settings}
    :uses #{api
            permissions
+           premium-features
            settings
+           startup
            util
            util.config}}
 
@@ -1518,6 +1530,7 @@
               api-scope
               app-db
               audit-app
+              change-log
               channel
               collections
               data-apps
@@ -1955,6 +1968,7 @@
    :uses #{api
            app-db
            audit-app
+           change-log
            collections
            events
            lib.metadata
@@ -1981,6 +1995,7 @@
                     :model/Database
                     :model/Field
                     :model/Table
+                    :model/Tenant
                     :model/User}}
 
   permissions.rest
@@ -2104,6 +2119,7 @@
            metabase.pulse.init}
    :uses #{api
            app-db
+           change-log
            channel
            collections
            driver
@@ -2152,6 +2168,7 @@
            audit-app
            audit-app.view-log
            cache
+           change-log
            channel
            collections
            content-verification
@@ -2827,6 +2844,7 @@
            api
            app-db
            audit-app
+           change-log
            database-routing
            dependencies
            driver
@@ -3178,7 +3196,6 @@
            metabase.user-key-value.init}
    :uses #{api
            api-scope
-           data-apps
            lib.schema
            util
            util.config}}
@@ -3367,6 +3384,7 @@
    :uses #{api
            app-db
            audit-app
+           change-log
            collections
            database-routing
            driver
@@ -3411,7 +3429,6 @@
            api-scope
            app-db
            collections
-           data-apps
            database-routing
            driver
            events

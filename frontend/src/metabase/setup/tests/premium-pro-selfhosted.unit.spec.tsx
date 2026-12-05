@@ -57,14 +57,13 @@ describe("setup (EE build, `embedding` feature but no `hosting` to simulate pro 
 
     await selectUsageReason("embedding");
     await clickNextStep();
+    await userEvent.click(await screen.findByText("Continue with sample data"));
 
     await userEvent.click(screen.getByText("Finish"));
 
     expect(await screen.findByText("Take me to Metabase")).toBeInTheDocument();
 
     expect(await getLastSettingsPutPayload()).toEqual({
-      "embedding-homepage": "visible",
-      "setup-embedding-autoenabled": true,
       "setup-license-active-at-setup": true,
     });
   });

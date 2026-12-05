@@ -1,8 +1,8 @@
 import userEvent from "@testing-library/user-event";
-import fetchMock from "fetch-mock";
 
 import { setupEnterprisePlugins } from "__support__/enterprise";
 import {
+  createMockSetupGuideChecklist,
   setupDatabaseListEndpoint,
   setupLlmProviderTypesEndpoint,
   setupLlmProvidersEndpoint,
@@ -10,6 +10,7 @@ import {
   setupRecentViewsAndSelectionsEndpoints,
   setupSearchEndpoints,
   setupSettingsEndpoints,
+  setupSetupGuideChecklistEndpoint,
   setupTokenStatusEndpoint,
 } from "__support__/server-mocks";
 import { mockSettings } from "__support__/settings";
@@ -58,9 +59,8 @@ function setup({
     "embedded-metabot-enabled?": isEmbeddedMetabotEnabled,
   });
 
-  fetchMock.get("path:/api/embedding-hub/checklist", {
-    checklist,
-    "data-isolation-strategy": null,
+  setupSetupGuideChecklistEndpoint({
+    checklist: createMockSetupGuideChecklist(checklist),
   });
 
   setupPropertiesEndpoints(settings);
@@ -134,7 +134,32 @@ function isLocked(title: string) {
   return getCard(title).getAttribute("aria-disabled") === "true";
 }
 
+function expectStepOrder(titles: string[]) {
+  const cards = screen
+    .getAllByTestId("embedding-hub-checklist-card")
+    .map((card) => card.textContent ?? "");
+
+  expect(cards).toHaveLength(titles.length);
+  titles.forEach((title, index) => {
+    expect(cards[index]).toContain(title);
+  });
+}
+
+const UNLICENSED_STEP_ORDER = [
+  "Connect a database",
+  "Create a dashboard",
+  "Get embed snippet",
+  AI_CARD,
+];
+
 describe("EmbeddingHubGetStartedPage", () => {
+  it("promotes AI into the first section when embedding is unlicensed", async () => {
+    setup();
+
+    expect(await screen.findByRole("button", { name: AI_CARD })).toBeVisible();
+    expectStepOrder(UNLICENSED_STEP_ORDER);
+  });
+
   describe("per-feature locking", () => {
     it("hides unlicensed fine-tune and theme entry points", async () => {
       setup();
@@ -165,6 +190,29 @@ describe("EmbeddingHubGetStartedPage", () => {
       expect(await screen.findByText(TENANTS_CARD)).toBeInTheDocument();
       expect(isLocked(TENANTS_CARD)).toBe(false);
       expect(queryCard(SSO_CARD)).toBeNull();
+    });
+
+    it("links the tenants step to the permissions wizard", async () => {
+      const { router } = setup({ hasTenants: true });
+
+      expect(
+        await screen.findByRole("heading", {
+          name: "Get started with embedding",
+        }),
+      ).toBeInTheDocument();
+
+      const card = await screen.findByRole("link", { name: TENANTS_CARD });
+
+      expect(card).toHaveAttribute(
+        "href",
+        "/embedding/get-started/permissions",
+      );
+
+      await userEvent.click(card);
+
+      expect(router?.location.pathname).toBe(
+        "/embedding/get-started/permissions",
+      );
     });
 
     it("keeps theme entry points hidden when modular embedding is licensed", async () => {

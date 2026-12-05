@@ -117,12 +117,6 @@ export function cartesianChartCircleWithColors(colors) {
   return colors.map((color) => cartesianChartCircleWithColor(color));
 }
 
-export function cartesianChartCircleWithFillColor(color) {
-  return echartsContainer()
-    .find(`path[d="${CIRCLE_PATH}"]`)
-    .filter((_, element) => getComputedStyle(element).fill === color);
-}
-
 export function otherSeriesChartPaths() {
   return chartPathWithFillColor("#949AAB");
 }
@@ -252,6 +246,9 @@ function assertTooltipFooter({ name, value, secondaryValue }) {
   });
 }
 
+/**
+ * @param {{ header?: string, rows?: { name: string | RegExp, color?: string, value?: string | RegExp, secondaryValue?: string | RegExp, index?: number }[], footer?: { name: string | RegExp, value: string | RegExp, secondaryValue?: string | RegExp } | null, blurAfter?: boolean }} options
+ */
 export function assertEChartsTooltip({ header, rows, footer, blurAfter }) {
   echartsTooltip().within(() => {
     if (header != null) {

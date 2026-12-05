@@ -1,3 +1,5 @@
+import userEvent from "@testing-library/user-event";
+
 import { screen } from "__support__/ui";
 import { createMockTokenFeatures } from "metabase-types/api/mocks";
 
@@ -57,12 +59,11 @@ describe("setup (EE build, `hosting` and `embedding` features to simulate pro on
 
     await selectUsageReason("embedding");
     await clickNextStep();
+    await userEvent.click(await screen.findByText("Continue with sample data"));
 
     expect(await screen.findByText("Take me to Metabase")).toBeInTheDocument();
 
     expect(await getLastSettingsPutPayload()).toEqual({
-      "embedding-homepage": "visible",
-      "setup-embedding-autoenabled": true,
       "setup-license-active-at-setup": true,
     });
   });

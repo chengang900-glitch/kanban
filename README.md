@@ -2,7 +2,7 @@
 
 ## UhooAI 数据看板定制版
 
-本仓库发布基于 Metabase OSS 的 UhooAI 定制源码。当前定制源码基于 **v0.65.4**，源码发布与服务器部署状态分别记录。 本次构建与生产验收见 [UhooAI v0.65.4 升级记录](docs/customization/UHOOAI_V654_UPGRADE.md)。
+本仓库发布基于 Metabase OSS 的 UhooAI 定制源码。当前定制源码基于 **v0.65.8**。构建与验证见 [UhooAI v0.65.8 升级说明](docs/customization/UHOOAI_V658_UPGRADE.md)。
 
 完整的定制清单、方案、源码位置、构建、验证、升级和回滚说明见 [UhooAI 定制与升级说明](docs/customization/UHOOAI_CUSTOMIZATION_UPGRADE_GUIDE.md)。
 
@@ -22,7 +22,7 @@ You get expert support, backups, upgrades, an SMTP server, SSL certificate, SoC2
 
 ## Key Features
 
-- [Set up in five minutes](https://www.metabase.com/docs/latest/configuring-metabase/setting-up-metabase) (we're not kidding), or have us [host Metabase for you](https://www.metabase.com/cloud/) so you don't even need to think about it.
+- [Set up in five minutes](https://www.metabase.com/docs/latest/getting-started/setting-up-metabase) (we're not kidding), or have us [host Metabase for you](https://www.metabase.com/cloud) so you don't even need to think about it.
 - Let anyone on your team [ask questions](https://www.metabase.com/docs/latest/questions/introduction) without knowing SQL.
 - Use the [SQL editor](https://www.metabase.com/docs/latest/questions/native-editor/writing-sql) for more complex queries.
 - Ask AI: [Metabot](https://www.metabase.com/docs/latest/ai/metabot) gives you answers you can trust, helps you write queries, and more. Or build your own [AI agent](https://www.metabase.com/docs/latest/ai/agent-api) to query your data.

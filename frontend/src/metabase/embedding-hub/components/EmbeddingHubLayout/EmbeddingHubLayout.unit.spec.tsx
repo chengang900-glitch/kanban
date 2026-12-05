@@ -1,3 +1,5 @@
+import userEvent from "@testing-library/user-event";
+
 import {
   setupPropertiesEndpoints,
   setupSdkReact18HostsEndpoint,
@@ -24,7 +26,11 @@ jest.mock("metabase/nav/components/AppSwitcher", () => ({
   AppSwitcher: () => null,
 }));
 
-const TAB_LABELS = ["Get started", "Security", "Permissions"];
+const TABS = [
+  { label: "Get started", href: "/embedding/get-started" },
+  { label: "Security", href: "/embedding/security" },
+  { label: "Permissions", href: "/embedding/permissions" },
+];
 
 type SetupOptions = {
   initialRoute?: string;
@@ -82,18 +88,18 @@ function findNav() {
 }
 
 describe("EmbeddingHubLayout", () => {
-  it("renders every tab, in design order, each linking to its own path", async () => {
+  it("renders the available tabs in order with their paths", async () => {
     setup();
 
     const nav = await findNav();
     const links = within(nav).getAllByRole("link");
 
-    expect(links.map((link) => link.getAttribute("aria-label"))).toEqual(
-      TAB_LABELS,
-    );
     expect(
-      await within(nav).findByRole("link", { name: "Get started" }),
-    ).toHaveAttribute("href", "/embedding/get-started");
+      links.map((link) => ({
+        label: link.getAttribute("aria-label"),
+        href: link.getAttribute("href"),
+      })),
+    ).toEqual(TABS);
   });
 
   it("hides unlicensed promotions and the appearance entry", async () => {
@@ -110,6 +116,19 @@ describe("EmbeddingHubLayout", () => {
       ).not.toBeInTheDocument();
     }
     expect(within(nav).queryByTestId("upsell-gem")).not.toBeInTheDocument();
+  });
+
+  it("opens Get started from the Security tab", async () => {
+    const { router } = setup({ initialRoute: "/embedding/security" });
+
+    expect(await screen.findByText("Security body")).toBeInTheDocument();
+
+    await userEvent.click(
+      within(await findNav()).getByRole("link", { name: "Get started" }),
+    );
+
+    expect(await screen.findByText("Get started body")).toBeInTheDocument();
+    expect(router?.location.pathname).toBe("/embedding/get-started");
   });
 
   it("retains licensed navigation while hiding appearance", async () => {
